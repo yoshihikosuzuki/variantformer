@@ -259,7 +259,9 @@ class VCFProcessor:
         return model, checkpoint_path, trainer
 
     def predict(self, model, checkpoint_path, trainer, dataloader, vcf_dataset):
-        predictions = trainer.predict(model, dataloader, ckpt_path=checkpoint_path)
+        # The model is already loaded in load_model(); passing ckpt_path here
+        # makes Lightning restore the checkpoint a second time.
+        predictions = trainer.predict(model, dataloader)
         query_df = vcf_dataset.query_df
         output_df = self.format_output(query_df, predictions)
         return output_df

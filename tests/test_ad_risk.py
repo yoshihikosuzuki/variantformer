@@ -27,7 +27,6 @@ class TestADrisk(unittest.TestCase):
         self.vcf_path = VCF_EXAMPLE
         self._init_vcf_processor()
         self._init_dataloader()
-        self._init_vcf_processor()
     
     def _init_vcf_processor(self):
         self.vcf_processor = VCFProcessor(model_class=self.model_class)
